@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Data pribadi dari berkas impor tidak disimpan melewati masa simpan (rules/16).
+Schedule::command('imports:purge')->hourly();
+
+// VA yang lewat masa berlaku ditandai kedaluwarsa (rules/07 §3).
+Schedule::command('finance:expire-virtual-accounts')->everyTenMinutes();

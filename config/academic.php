@@ -36,4 +36,8 @@ return [
     'qr_window_seconds' => 30,
     'qr_window_tolerance' => 1,
     'va_expiry_hours' => 72,
+
+    // Cicilan: jumlah termin (dari yang tertua) yang harus lunas agar syarat keuangan KRS terpenuhi.
+    // USULAN (Q5, verifikasi); dipakai Sesi 3.
+    'installment_krs_threshold' => 1,
 ];

@@ -1,47 +1,23 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# SiakadPro Hermes — Backend (Laravel 13)
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+Sumber kebenaran ada di `../.claude/`: `prd/siakadpro.md` (PRD, mengikat), `rules/01…19` (aturan kerja, mengikat),
+`design/` (prototipe). Baca rules yang relevan sebelum mengubah kode; catat selisih di `rules/19-development-plan.md`.
 
-## Prerequisites
+## Perintah
 
-Verify that PHP and Composer are available:
-
-```sh
-php -v
-composer -V
+```
+php artisan migrate:fresh --seed      # data demo (hanya non-produksi); kata sandi demo dari SEED_DEMO_PASSWORD atau acak (tampil sekali)
+vendor/bin/pint --test                # gaya kode
+php artisan test                      # PHPUnit (SQLite memori)
+php artisan siakad:make-admin <username> "<nama>"   # Super Admin pertama (kata sandi lewat prompt)
 ```
 
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
+## Aturan singkat (rinci di rules)
 
-macOS:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
-
-Windows PowerShell:
-
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
-
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+- Controller tipis: Form Request → Policy → Service → Resource. Logika bisnis hanya di `app/Domain/*/Services`.
+- Otorisasi mengikuti **peran aktif token**, bukan gabungan peran. Setiap endpoint sensitif punya test 403.
+- Aturan akademik hanya lewat `AcademicRules` (tabel `settings` → `config/academic.php`). Dilarang angka aturan tersebar.
+- Uang integer rupiah. Tidak ada `float`/`decimal` untuk uang. Waktu lewat `App\Support\Clock`.
+- Jangan menulis rahasia/NIK ke log; `ActivityLogger` dan kanal log sudah menyaring.
+- Tanpa Filament/Nova/Livewire/Inertia. Jangan memasang paket asisten/panel baru tanpa keputusan tertulis.
+- Jangan mengarang kredensial; kata sandi demo/admin tidak pernah ditulis di repo.

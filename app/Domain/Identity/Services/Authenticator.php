@@ -10,6 +10,7 @@ use App\Support\AuthFailure;
 use App\Support\Clock;
 use App\Support\Forbidden;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\NewAccessToken;
 use Laravel\Sanctum\PersonalAccessToken;
 
 /** Login: username/NIM/NIP + password -> token Sanctum yang membawa peran aktif (rules/05). */
@@ -61,7 +62,7 @@ final class Authenticator
         }
     }
 
-    private function issueToken(User $user, Role $role): \Laravel\Sanctum\NewAccessToken
+    private function issueToken(User $user, Role $role): NewAccessToken
     {
         $new = $user->createToken('api');
         $new->accessToken->forceFill(['active_role' => $role->value])->save();

@@ -50,7 +50,7 @@ return [
     |
     */
 
-    'expiration' => null,
+    'expiration' => env('SANCTUM_EXPIRATION', 720), // menit; token API kedaluwarsa dalam 12 jam (verifikasi)
 
     /*
     |--------------------------------------------------------------------------

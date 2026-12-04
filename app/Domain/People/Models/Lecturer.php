@@ -7,12 +7,18 @@ namespace App\Domain\People\Models;
 use App\Domain\Academic\Models\StudyProgram;
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\Models\User;
+use Database\Factories\LecturerFactory;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[UseFactory(LecturerFactory::class)]
 class Lecturer extends Model
 {
+    use HasFactory;
+
     protected $fillable = ['user_id', 'study_program_id', 'nidn', 'nip', 'name', 'phone', 'is_active'];
 
     protected function casts(): array

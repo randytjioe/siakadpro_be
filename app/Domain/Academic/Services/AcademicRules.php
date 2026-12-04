@@ -91,6 +91,7 @@ final class AcademicRules
             'qr_window_seconds' => ['integer', 'min:10', 'max:300'],
             'qr_window_tolerance' => ['integer', 'min:0', 'max:5'],
             'va_expiry_hours' => ['integer', 'min:1', 'max:720'],
+            'installment_krs_threshold' => ['integer', 'min:1', 'max:12'],
         ];
     }
 }

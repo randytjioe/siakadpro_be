@@ -11,8 +11,11 @@ final class LogScrubber
 {
     public const MASK = '[disembunyikan]';
 
-    /** Kunci yang nilainya selalu disembunyikan (cocok sebagian, tanpa peduli huruf besar). */
-    private const SENSITIVE_KEYS = ['password', 'token', 'secret', 'nik', 'mother', 'ibu', 'authorization', 'api_key'];
+    /** Potongan nama kunci yang cukup dikenali dengan "mengandung" (cukup panjang, tidak ambigu). */
+    private const SUBSTRING_KEYS = ['password', 'passwd', 'secret', 'token', 'authorization', 'api_key', 'apikey'];
+
+    /** Kata utuh pada nama kunci (dipisah _ - spasi). Dicocokkan utuh agar "dibuat" tidak terkena "ibu". */
+    private const WORD_KEYS = ['nik', 'ibu', 'mother', 'kk'];
 
     /**
      * @param  array<mixed>  $data
@@ -43,15 +46,17 @@ final class LogScrubber
         return preg_replace('/(?<!\d)\d{16}(?!\d)/', self::MASK, $text) ?? $text;
     }
 
-    private static function isSensitiveKey(string $key): bool
+    public static function isSensitiveKey(string $key): bool
     {
         $k = strtolower($key);
-        foreach (self::SENSITIVE_KEYS as $needle) {
+        foreach (self::SUBSTRING_KEYS as $needle) {
             if (str_contains($k, $needle)) {
                 return true;
             }
         }
+        // camelCase -> snake_case lalu pecah per kata: "motherName" -> mother, name
+        $words = preg_split('/[^a-z0-9]+/', strtolower((string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])/', '_', $key))) ?: [];
 
-        return false;
+        return array_intersect($words, self::WORD_KEYS) !== [];
     }
 }

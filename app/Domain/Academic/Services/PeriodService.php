@@ -168,6 +168,27 @@ final class PeriodService
         return AcademicPeriod::query()->where('status', PeriodStatus::Active->value)->first();
     }
 
+    /**
+     * Periode berjalan + fase per prodi aktif (dipakai klien untuk menampilkan/mengunci aksi).
+     *
+     * @return array{period: ?AcademicPeriod, programs: list<array{program: StudyProgram, phases: list<PeriodDateType>, dates: Collection}>}
+     */
+    public function overview(): array
+    {
+        $period = $this->current()?->load('dates');
+        if ($period === null) {
+            return ['period' => null, 'programs' => []];
+        }
+
+        $programs = StudyProgram::query()->where('is_active', true)->orderBy('code')->get()->map(fn (StudyProgram $p) => [
+            'program' => $p,
+            'phases' => $this->phases($p),
+            'dates' => $period->dates->where('study_program_id', $p->id)->sortBy('starts_on')->values(),
+        ])->all();
+
+        return ['period' => $period, 'programs' => $programs];
+    }
+
     private function assertEditable(AcademicPeriod $period, User $actor, ?string $reason): void
     {
         if ($period->status !== PeriodStatus::Closed) {

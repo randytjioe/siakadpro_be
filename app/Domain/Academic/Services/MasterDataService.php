@@ -23,7 +23,8 @@ final class MasterDataService
     /** @param  class-string<Faculty|StudyProgram|Room>  $class */
     public function create(string $class, array $data, User $actor): Model
     {
-        $model = $class::create($data);
+        // refresh: respons memuat nilai bawaan DB (mis. is_active, degree).
+        $model = $class::create($data)->refresh();
         $this->audit->record($this->action($model, 'created'), $actor, $model, ['after' => $model->only(array_keys($data))]);
 
         return $model;

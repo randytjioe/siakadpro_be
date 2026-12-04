@@ -8,14 +8,20 @@ use App\Domain\Academic\Models\StudyProgram;
 use App\Domain\Identity\Enums\Role;
 use App\Domain\Identity\Models\User;
 use App\Domain\People\Enums\StudentStatus;
+use Database\Factories\StudentFactory;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+#[UseFactory(StudentFactory::class)]
 class Student extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'user_id', 'study_program_id', 'nim', 'name', 'cohort', 'status',
         'nik', 'mother_name', 'birth_date', 'phone',
